@@ -2,7 +2,42 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>С днём рождения,Руби ❤️🎀</title>	    
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <style>
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+        #main { width: 100%; height: 100%; position: relative; overflow: hidden; }
+        /* The whole scene keeps its original 1100x680 design size and is scaled to fit any screen */
+        #wrap {
+            position: absolute !important;
+            left: 50% !important;
+            top: 50% !important;
+            margin: 0 !important;
+            width: 1100px;
+            height: 680px;
+            transform-origin: center center;
+        }
+        #rotate-hint {
+            display: none;
+            position: fixed; left: 0; right: 0; bottom: 10px;
+            text-align: center; font-size: 14px; color: #c0392b;
+            font-family: sans-serif; z-index: 9999; pointer-events: none;
+        }
+    </style>
+    <script>
+        var sceneScale = 1;
+        function fitScene() {
+            var w = document.getElementById("wrap");
+            if (!w) return;
+            sceneScale = Math.min(window.innerWidth / 1100, window.innerHeight / 680);
+            w.style.transform = "translate(-50%, -50%) scale(" + sceneScale + ")";
+            var hint = document.getElementById("rotate-hint");
+            if (hint) hint.style.display = (window.innerHeight > window.innerWidth && window.innerWidth < 700) ? "block" : "none";
+        }
+        window.addEventListener("resize", fitScene);
+        window.addEventListener("orientationchange", fitScene);
+        window.addEventListener("load", fitScene);
+    </script>
+    <title>Happy Birthday, Maheen ❤️🎀</title>	    
     <link type="text/css" rel="stylesheet" href="file/default.css">
     <script type="text/javascript" src="file/jquery.min.js"></script>
     <script type="text/javascript" src="file/jscex.min.js"></script>
@@ -22,6 +57,7 @@
 </head>
 <body>
     <div id="main">
+        <div id="rotate-hint">📱 Rotate your phone sideways for a bigger view 💕</div>
         <div id="error"><a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a> (<a href="http://firefox.com.cn/download/">Firefox</a>)</div>
         <audio autoplay="autoplay" height="100" width="100" id="myAudio">
             <source src="aud.mp3" type="audio/mp3" />
@@ -30,14 +66,15 @@
         <div id="wrap">
             <div id="text">
                 <div id="code">
-                    <span class="say">Привет, ты 💞</span><br>
-                    <span class="say">С днём рождения! 🎈</span><br>
-                    <span class="say">Пусть Аллах благословит вас 🍀</span><br>
-                    <span class="say">И принести вам много счастья 💕</span><br>
-                    <span class="say">Просто хочу сказать... ты просто классный 💖</span><br>
-                    <span class="say">Я люблю каждую секунду, проведённую с тобой 💘</span><br>
-                    <span class="say">Желаю вам отличного дня 💗</span><br>
-					<span class="say">И всегда улыбайся, ведь это Сунна 😊💘</span><br>
+                    <span class="say">Hello, Maheen 💞</span><br>
+                    <span class="say">Happy Birthday! 🎈</span><br>
+                    <span class="say">May God bless you 🍀</span><br>
+                    <span class="say">And bring you lots of happiness 💕</span><br>
+                    <span class="say">I just want to say... you're simply wonderful 💖</span><br>
+                    <span class="say">You have such a beautiful smile, and I love it 😊</span><br>
+                    <span class="say">I love every second spent with you 💘</span><br>
+                    <span class="say">Wishing you a great day 💗</span><br>
+                    <span class="say">And always keep smiling, because your smile makes the whole world brighter 😊💘</span><br>
                 </div>
             </div>
             <div id="clock-box">
@@ -49,6 +86,7 @@
 
     <script>
     (function() {
+        fitScene();
         var canvas = $('#canvas');
 		
         if (!canvas[0].getContext) {
@@ -105,8 +143,8 @@
         canvas.click(function(e) {
             playAudio();
             var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
+            x = (e.pageX - offset.left) / sceneScale;
+            y = (e.pageY - offset.top) / sceneScale;
             if (seed.hover(x, y)) {
                 hold = 0; 
                 canvas.unbind("click");
@@ -115,8 +153,8 @@
             }
         }).mousemove(function(e) {
             var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
+            x = (e.pageX - offset.left) / sceneScale;
+            y = (e.pageY - offset.top) / sceneScale;
             canvas.toggleClass('hand', seed.hover(x, y));
         });
 
